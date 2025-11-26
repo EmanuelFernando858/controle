@@ -1,0 +1,10 @@
+<resources>
+    <string name="app_name">Controle de Próteses</string>
+    <string name="login">Login</string>
+    <string name="email">E-mail</string>
+    <string name="password">Senha</string>
+    <string name="sign_in">Entrar</string>
+    <string name="prosthesis_list">Próteses</string>
+    <string name="add_prosthesis">Nova prótese</string>
+    <string name="report">Relatório</string>
+</resources>
