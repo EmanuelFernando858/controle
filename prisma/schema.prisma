@@ -1,0 +1,64 @@
+// Prisma schema for Dental Prosthesis Management
+// Run `npx prisma migrate dev` after configuring DATABASE_URL
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model users {
+  id         String   @id @default(uuid())
+  nome       String
+  email      String   @unique
+  senha_hash String
+  role       String
+  logs       logs[]
+  patients   patients[]
+}
+
+model patients {
+  id          String      @id @default(uuid())
+  nome        String
+  telefone    String?
+  observacoes String?
+  prosteses   prosteses[]
+  user        users?      @relation(fields: [userId], references: [id])
+  userId      String?
+}
+
+model prosteses {
+  id                String       @id @default(uuid())
+  paciente_id       String
+  laboratorio       String
+  data_envio        DateTime?
+  data_prevista     DateTime?
+  data_retorno      DateTime?
+  valor_laboratorio Float?
+  valor_cobrado     Float?
+  status            String
+  paciente          patients     @relation(fields: [paciente_id], references: [id])
+  financeiro        financeiro?
+}
+
+model financeiro {
+  id               String   @id @default(uuid())
+  protese_id       String   @unique
+  valor_pago       Float
+  valor_restante   Float
+  status_pagamento String
+  datas_pagamento  Json
+  protese          prosteses @relation(fields: [protese_id], references: [id])
+}
+
+model logs {
+  id                 String   @id @default(uuid())
+  user_id            String
+  acao               String
+  data               DateTime @default(now())
+  registro_modificado String
+  user               users    @relation(fields: [user_id], references: [id])
+}
